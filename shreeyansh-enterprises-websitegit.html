@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shreeyansh Enterprises — Kid's Fun · Gifting & Events · Prasiddha Foods</title>
+<meta name="description" content="Shreeyansh Enterprises: toy manufacturing & distribution under Kid's Fun, gifting & event management, and specialty foods under Prasiddha Foods.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   TOKENS
+   ========================================================================== */
+:root {
+  --paper: #f3efe2;
+  --paper-raised: #fbf8ef;
+  --ink: #1c2333;
+  --ink-soft: #4a5164;
+  --line: rgba(28, 35, 51, 0.14);
+
+  --accent-toys: #d9871f;        /* Kid's Fun — marigold */
+  --accent-toys-soft: #f4e2c2;
+  --accent-corp: #1f6f5c;        /* Shreeyansh Enterprises — teal */
+  --accent-corp-soft: #d8e8e3;
+  --accent-food: #8c2a3e;        /* Prasiddha Foods — kokam maroon */
+  --accent-food-soft: #ecd6da;
+  --accent-food-2: #4b2e56;      /* jambul purple, secondary swatch */
+  --accent-food-3: #d99a1b;      /* mango gold, secondary swatch */
+
+  --radius: 3px;
+  --serif: "Fraunces", "Georgia", serif;
+  --sans: "Work Sans", "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation: none !important; transition: none !important; }
+}
+
+img, svg { max-width: 100%; display: block; }
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; margin: 0 0 0.4em; color: var(--ink); }
+p { margin: 0 0 1em; color: var(--ink-soft); }
+a { color: inherit; }
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+/* ==========================================================================
+   TOP NAV — filing-tab style
+   ========================================================================== */
+header.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  max-width: 1120px;
+  margin: 0 auto;
+  gap: 20px;
+}
+
+.brand {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.brand small {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  color: var(--ink-soft);
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+}
+
+.tab {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink-soft);
+  padding: 8px 12px 10px;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: color 0.15s, border-color 0.15s;
+}
+.tab:hover { color: var(--ink); }
+.tab.active-toys { color: var(--accent-toys); border-color: var(--accent-toys); }
+.tab.active-corp { color: var(--accent-corp); border-color: var(--accent-corp); }
+.tab.active-food { color: var(--accent-food); border-color: var(--accent-food); }
+
+/* ==========================================================================
+   HERO
+   ========================================================================== */
+.hero {
+  padding: 96px 24px 64px;
+  position: relative;
+}
+.hero-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.hero h1 {
+  font-size: clamp(2.4rem, 5vw, 4.1rem);
+  line-height: 1.03;
+  max-width: 14ch;
+  margin-bottom: 0.3em;
+}
+.hero .lede {
+  font-size: 1.15rem;
+  max-width: 46ch;
+  color: var(--ink-soft);
+  margin-bottom: 2.2em;
+}
+
+.ledger-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--line);
+}
+.ledger-cell {
+  padding: 18px 20px 18px 0;
+  border-right: 1px solid var(--line);
+}
+.ledger-cell:last-child { border-right: none; }
+.ledger-cell .num {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--ink-soft);
+  letter-spacing: 0.1em;
+}
+.ledger-cell .label {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  margin-top: 4px;
+}
+
+/* ==========================================================================
+   PERFORATED DIVIDER — signature element, marks each division's "page"
+   ========================================================================== */
+.tear-divider {
+  position: relative;
+  height: 1px;
+  background: repeating-linear-gradient(
+    to right,
+    var(--ink-soft) 0,
+    var(--ink-soft) 6px,
+    transparent 6px,
+    transparent 13px
+  );
+  opacity: 0.4;
+  margin: 0;
+}
+.division-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 7px 16px 8px;
+  border-radius: 0 0 4px 4px;
+  color: #fff;
+  position: relative;
+  top: -1px;
+}
+.division-tab .tag-no { opacity: 0.7; }
+.division-tab.toys { background: var(--accent-toys); }
+.division-tab.corp { background: var(--accent-corp); }
+.division-tab.food { background: var(--accent-food); }
+
+/* ==========================================================================
+   DIVISION OVERVIEW (three cards)
+   ========================================================================== */
+.overview {
+  padding: 40px 24px 80px;
+}
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 32px;
+}
+.overview-card {
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--card-accent, var(--ink));
+  padding: 26px 22px;
+  border-radius: var(--radius);
+}
+.overview-card h3 { font-size: 1.25rem; margin-bottom: 0.5em; }
+.overview-card .sub {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  display: block;
+}
+.overview-card a.goto {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 1px;
+}
+.overview-card.toys { --card-accent: var(--accent-toys); }
+.overview-card.corp { --card-accent: var(--accent-corp); }
+.overview-card.food { --card-accent: var(--accent-food); }
+.overview-card.toys .sub, .overview-card.toys a.goto { color: var(--accent-toys); }
+.overview-card.corp .sub, .overview-card.corp a.goto { color: var(--accent-corp); }
+.overview-card.food .sub, .overview-card.food a.goto { color: var(--accent-food); }
+
+/* ==========================================================================
+   DIVISION SECTIONS
+   ========================================================================== */
+section.division {
+  padding: 20px 24px 90px;
+  scroll-margin-top: 64px;
+}
+.division-head {
+  padding-top: 26px;
+  margin-bottom: 34px;
+  max-width: 640px;
+}
+.division-head h2 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); }
+
+/* filter chips (auto-generated from category names in data.js) */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+.filter-chip {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  cursor: pointer;
+  color: var(--ink-soft);
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.filter-chip:hover { border-color: var(--ink-soft); }
+.filter-chip.active.toys { background: var(--accent-toys); border-color: var(--accent-toys); color: #fff; }
+.filter-chip.active.corp { background: var(--accent-corp); border-color: var(--accent-corp); color: #fff; }
+.filter-chip.active.food { background: var(--accent-food); border-color: var(--accent-food); color: #fff; }
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.product-card {
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.product-card .swatch {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  margin-bottom: 4px;
+}
+.product-card h4 { font-family: var(--serif); font-size: 1.08rem; margin: 0; }
+.product-card .meta {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.product-card p { font-size: 0.92rem; margin: 4px 0 0; }
+
+.pill {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+  width: fit-content;
+}
+.pill.toys { background: var(--accent-toys-soft); color: #7a4d10; }
+.pill.corp { background: var(--accent-corp-soft); color: #114438; }
+.pill.food { background: var(--accent-food-soft); color: #5e1526; }
+
+/* services list (gifting / events) look slightly different from product cards */
+.service-card { border-left: 3px solid var(--accent-corp); }
+
+/* food swatches use their own hues per product */
+.swatch.aamras { background: var(--accent-food-3); }
+.swatch.kokam { background: var(--accent-food); }
+.swatch.jambul { background: var(--accent-food-2); }
+.swatch.default-food { background: var(--accent-food); }
+
+/* ==========================================================================
+   CONTACT
+   ========================================================================== */
+.contact {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 80px 24px 60px;
+}
+.contact h2 { color: var(--paper); }
+.contact .lede { color: rgba(243,239,226,0.7); max-width: 50ch; }
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 40px;
+  margin-top: 30px;
+}
+.contact-block .eyebrow { color: rgba(243,239,226,0.55); }
+.contact-line {
+  font-size: 1rem;
+  margin-bottom: 0.6em;
+  color: var(--paper);
+}
+.contact-line a { text-decoration: none; border-bottom: 1px solid rgba(243,239,226,0.4); }
+
+.division-contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.division-contact {
+  border-top: 2px solid;
+  padding-top: 10px;
+}
+.division-contact.toys { border-color: var(--accent-toys); }
+.division-contact.corp { border-color: var(--accent-corp); }
+.division-contact.food { border-color: var(--accent-food); }
+.division-contact .name { font-family: var(--serif); font-size: 1.05rem; color: var(--paper); }
+.division-contact .role {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(243,239,226,0.55);
+}
+
+footer {
+  background: var(--ink);
+  color: rgba(243,239,226,0.5);
+  padding: 24px 24px 34px;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  text-align: center;
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width: 860px) {
+  .overview-grid { grid-template-columns: 1fr; }
+  .ledger-row { grid-template-columns: 1fr; }
+  .ledger-cell { border-right: none; border-bottom: 1px solid var(--line); }
+  .contact-grid { grid-template-columns: 1fr; }
+  .nav-inner { flex-wrap: wrap; }
+}
+
+/* focus visibility */
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--accent-corp);
+  outline-offset: 2px;
+}
+
+</style>
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="nav-inner">
+    <div class="brand">Shreeyansh Enterprises<small>Est. family business · three divisions</small></div>
+    <nav class="tabs">
+      <a class="tab" href="#toys" data-section="toys">Kid's Fun</a>
+      <a class="tab" href="#enterprises" data-section="enterprises">Gifting &amp; Events</a>
+      <a class="tab" href="#foods" data-section="foods">Prasiddha Foods</a>
+      <a class="tab" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">Shreeyansh Enterprises — Group Overview</span>
+    <h1>One family name, three trades run with the same care.</h1>
+    <p class="lede">From die-cast model cars to corporate gifting, from wedding logistics to bottled Konkan syrups — every division is run under one roof, one standard of quality.</p>
+
+    <div class="ledger-row">
+      <div class="ledger-cell">
+        <span class="num">DIV. 01</span>
+        <div class="label">Kid's Fun — Toys</div>
+      </div>
+      <div class="ledger-cell">
+        <span class="num">DIV. 02</span>
+        <div class="label">Gifting &amp; Event Management</div>
+      </div>
+      <div class="ledger-cell">
+        <span class="num">DIV. 03</span>
+        <div class="label">Prasiddha Foods</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="overview wrap">
+  <span class="eyebrow">The Group</span>
+  <h2>Three divisions, three specialities</h2>
+  <div class="overview-grid">
+    <div class="overview-card toys">
+      <span class="sub">Manufacturing &amp; Distribution</span>
+      <h3>Kid's Fun</h3>
+      <p>Model cars, action figures, and other toys — manufactured in-house and distributed to retail partners.</p>
+      <a class="goto" href="#toys">View the range →</a>
+    </div>
+    <div class="overview-card corp">
+      <span class="sub">Sourcing &amp; Coordination</span>
+      <h3>Shreeyansh Enterprises</h3>
+      <p>Corporate and personal gift outsourcing, plus full event management for weddings, corporate functions, and exhibitions.</p>
+      <a class="goto" href="#enterprises">View services →</a>
+    </div>
+    <div class="overview-card food">
+      <span class="sub">Speciality Foods</span>
+      <h3>Prasiddha Foods</h3>
+      <p>Small-batch Aamras, Kokam Syrup, and Jambul Syrup, made in the traditional Konkan style.</p>
+      <a class="goto" href="#foods">View products →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= KID'S FUN ======================= -->
+<div class="tear-divider"></div>
+<span class="division-tab toys wrap" style="margin-left:24px;"><span class="tag-no">DIV. 01</span> Kid's Fun</span>
+
+<section class="division" id="toys">
+  <div class="wrap">
+    <div class="division-head">
+      <span class="eyebrow" style="color:var(--accent-toys)">Toys — Manufacturing &amp; Distribution</span>
+      <h2>Kid's Fun</h2>
+      <p>Model cars, action figures, and more — some built in our own workshop, others sourced and distributed for retail partners. Use the filters below to browse by toy type.</p>
+    </div>
+    <div class="filters" id="toys-filters"></div>
+    <div class="card-grid" id="toys-grid"></div>
+  </div>
+</section>
+
+<!-- ======================= SHREEYANSH ENTERPRISES ======================= -->
+<div class="tear-divider"></div>
+<span class="division-tab corp wrap" style="margin-left:24px;"><span class="tag-no">DIV. 02</span> Shreeyansh Enterprises</span>
+
+<section class="division" id="enterprises">
+  <div class="wrap">
+    <div class="division-head">
+      <span class="eyebrow" style="color:var(--accent-corp)">Gift Outsourcing &amp; Event Management</span>
+      <h2>Shreeyansh Enterprises</h2>
+      <p>Gifting for corporates and families, and end-to-end management for events of every scale.</p>
+    </div>
+
+    <h3 style="font-size:1.15rem;margin-bottom:14px;">Products &amp; Gift Outsourcing</h3>
+    <div class="card-grid" id="gifting-grid" style="margin-bottom:44px;"></div>
+
+    <h3 style="font-size:1.15rem;margin-bottom:14px;">Event Management</h3>
+    <div class="card-grid" id="events-grid"></div>
+  </div>
+</section>
+
+<!-- ======================= PRASIDDHA FOODS ======================= -->
+<div class="tear-divider"></div>
+<span class="division-tab food wrap" style="margin-left:24px;"><span class="tag-no">DIV. 03</span> Prasiddha Foods</span>
+
+<section class="division" id="foods">
+  <div class="wrap">
+    <div class="division-head">
+      <span class="eyebrow" style="color:var(--accent-food)">Speciality Food Products</span>
+      <h2>Prasiddha Foods</h2>
+      <p>Aamras, Kokam Syrup, and Jambul Syrup — traditional Konkan recipes, bottled in small batches.</p>
+    </div>
+    <div class="card-grid" id="foods-grid"></div>
+  </div>
+</section>
+
+<!-- ======================= CONTACT ======================= -->
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div class="contact-block">
+      <span class="eyebrow">Get in touch</span>
+      <h2>Talk to Shreeyansh Enterprises</h2>
+      <p class="lede">For wholesale toy orders, gifting and event enquiries, or bulk food orders, reach out directly.</p>
+      <p class="contact-line">Phone: <a href="tel:+910000000000">+91 [add phone number]</a></p>
+      <p class="contact-line">Email: <a href="mailto:info@shreeyanshenterprises.example">info@shreeyanshenterprises.example</a></p>
+      <p class="contact-line">Address: [Add your business address here]</p>
+    </div>
+    <div class="division-contacts">
+      <div class="division-contact toys">
+        <div class="name">Kid's Fun</div>
+        <div class="role">Toys — manufacturing &amp; distribution enquiries</div>
+      </div>
+      <div class="division-contact corp">
+        <div class="name">Shreeyansh Enterprises</div>
+        <div class="role">Gifting &amp; event management enquiries</div>
+      </div>
+      <div class="division-contact food">
+        <div class="name">Prasiddha Foods</div>
+        <div class="role">Bulk &amp; retail food orders</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="year"></span> Shreeyansh Enterprises — Kid's Fun · Gifting &amp; Events · Prasiddha Foods</footer>
+
+<script>
+/* ==========================================================================
+   SHREEYANSH ENTERPRISES — CATALOG DATA
+   ==========================================================================
+
+   HOW TO ADD A NEW PRODUCT OR SERVICE (no coding needed):
+
+   1. Find the right list below:
+        - KIDS_FUN_PRODUCTS       -> toys (Kid's Fun)
+        - GIFTING_SERVICES        -> gifts & products outsourcing
+        - EVENT_SERVICES          -> event management
+        - PRASIDDHA_FOODS         -> Aamras, Kokam Syrup, Jambul Syrup, etc.
+
+   2. Copy one existing { ... } block inside that list (including the
+      curly braces and the comma after it).
+
+   3. Paste it right after the block you copied, and change the text
+      inside the quotes to describe your new item.
+
+   4. To add a brand-new CATEGORY (e.g. a toy type you don't sell yet,
+      like "Puzzles"), just type the new category name as the "category"
+      value on a new item — you do not need to register it anywhere else,
+      the website reads whatever categories appear here and builds the
+      menu/filters automatically.
+
+   5. Save this file and refresh the website. That's it.
+
+   To temporarily hide something instead of deleting it, add this field
+   to that item:   hidden: true,
+
+   ========================================================================== */
+
+const KIDS_FUN_PRODUCTS = [
+  {
+    name: "1:24 Die-Cast Sports Car",
+    category: "Model Cars",
+    type: "Manufacturing",
+    description: "Detailed die-cast body with opening doors and free-rolling wheels. Popular with collectors and gifting alike.",
+  },
+  {
+    name: "Vintage Classic Car Set",
+    category: "Model Cars",
+    type: "Distribution",
+    description: "A boxed set of retro-styled model cars, sourced from partner manufacturers for retail and wholesale.",
+  },
+  {
+    name: "Superhero Action Figure — 6 inch",
+    category: "Action Figures",
+    type: "Manufacturing",
+    description: "Articulated joints, accessory pack included. Built to Kid's Fun in-house quality checks.",
+  },
+  {
+    name: "Warrior Series Action Figure",
+    category: "Action Figures",
+    type: "Distribution",
+    description: "Licensed-style collectible figures distributed across regional toy retailers.",
+  },
+  {
+    name: "Battery-Operated Toy Truck",
+    category: "Remote & Battery Toys",
+    type: "Manufacturing",
+    description: "Durable ABS body construction with realistic sound and light effects.",
+  },
+  {
+    name: "Building Block Set — 250 pcs",
+    category: "Educational Toys",
+    type: "Distribution",
+    description: "Interlocking block set aimed at early motor-skill and creativity development.",
+  },
+];
+
+const GIFTING_SERVICES = [
+  {
+    name: "Corporate Gift Hampers",
+    category: "Corporate Gifting",
+    description: "Curated hampers for festivals, employee milestones, and client appreciation — sourced and assembled to your budget and branding.",
+  },
+  {
+    name: "Bulk Return-Gift Sourcing",
+    category: "Bulk Sourcing",
+    description: "End-to-end sourcing of return gifts for weddings, birthdays, and large gatherings at wholesale rates.",
+  },
+  {
+    name: "Custom-Branded Merchandise",
+    category: "Branded Merchandise",
+    description: "Pens, bags, apparel, and desk items sourced and branded with your company's logo for promotions and events.",
+  },
+];
+
+const EVENT_SERVICES = [
+  {
+    name: "Corporate Event Management",
+    category: "Corporate Events",
+    description: "Planning and execution for conferences, product launches, and office celebrations.",
+  },
+  {
+    name: "Wedding & Social Functions",
+    category: "Social Events",
+    description: "Coordination of venues, décor, catering liaison, and on-ground management for weddings and family functions.",
+  },
+  {
+    name: "Exhibition & Stall Setup",
+    category: "Exhibitions",
+    description: "Stall design and setup support for trade fairs and exhibitions.",
+  },
+];
+
+const PRASIDDHA_FOODS = [
+  {
+    name: "Aamras",
+    category: "Fruit Pulp",
+    description: "Rich, naturally sweet Alphonso-style mango pulp, prepared in small batches with no added colour.",
+  },
+  {
+    name: "Kokam Syrup",
+    category: "Fruit Syrup",
+    description: "Tangy-sweet syrup made from sun-ripened kokam fruit, a Konkan coast staple used in sol kadhi and summer coolers.",
+  },
+  {
+    name: "Jambul Syrup",
+    category: "Fruit Syrup",
+    description: "Deep-purple jamun (jambul) syrup, valued for its distinctive tart flavour and traditionally paired with buttermilk drinks.",
+  },
+];
+
+</script>
+<script>
+/* ==========================================================================
+   Renders the catalog sections from data.js.
+   You do not need to edit this file — add products in data.js instead.
+   ========================================================================== */
+
+function uniqueCategories(list) {
+  const seen = [];
+  list.forEach((item) => {
+    if (!item.hidden && !seen.includes(item.category)) seen.push(item.category);
+  });
+  return seen;
+}
+
+function foodSwatchClass(name) {
+  const n = name.toLowerCase();
+  if (n.includes("aamras") || n.includes("mango")) return "aamras";
+  if (n.includes("kokam")) return "kokam";
+  if (n.includes("jambul") || n.includes("jamun")) return "jambul";
+  return "default-food";
+}
+
+/* ---- Kid's Fun (toys) with category filter chips ---- */
+function renderToys() {
+  const grid = document.getElementById("toys-grid");
+  const filterBar = document.getElementById("toys-filters");
+  const categories = uniqueCategories(KIDS_FUN_PRODUCTS);
+
+  let activeCategory = "All";
+
+  function draw() {
+    grid.innerHTML = "";
+    KIDS_FUN_PRODUCTS.filter((p) => !p.hidden)
+      .filter((p) => activeCategory === "All" || p.category === activeCategory)
+      .forEach((p) => {
+        const card = document.createElement("div");
+        card.className = "product-card";
+        card.innerHTML = `
+          <span class="pill toys">${p.type || "Product"}</span>
+          <h4>${p.name}</h4>
+          <span class="meta">${p.category}</span>
+          <p>${p.description}</p>
+        `;
+        grid.appendChild(card);
+      });
+  }
+
+  filterBar.innerHTML = "";
+  ["All", ...categories].forEach((cat) => {
+    const btn = document.createElement("button");
+    btn.className = "filter-chip toys" + (cat === "All" ? " active" : "");
+    btn.textContent = cat;
+    btn.addEventListener("click", () => {
+      activeCategory = cat;
+      [...filterBar.children].forEach((c) => c.classList.remove("active"));
+      btn.classList.add("active");
+      draw();
+    });
+    filterBar.appendChild(btn);
+  });
+
+  draw();
+}
+
+/* ---- Shreeyansh Enterprises (gifting + events) ---- */
+function renderServices(list, gridId, pillLabel) {
+  const grid = document.getElementById(gridId);
+  grid.innerHTML = "";
+  list.filter((s) => !s.hidden).forEach((s) => {
+    const card = document.createElement("div");
+    card.className = "product-card service-card";
+    card.innerHTML = `
+      <span class="pill corp">${pillLabel}</span>
+      <h4>${s.name}</h4>
+      <span class="meta">${s.category}</span>
+      <p>${s.description}</p>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+/* ---- Prasiddha Foods ---- */
+function renderFoods() {
+  const grid = document.getElementById("foods-grid");
+  grid.innerHTML = "";
+  PRASIDDHA_FOODS.filter((f) => !f.hidden).forEach((f) => {
+    const card = document.createElement("div");
+    card.className = "product-card";
+    card.innerHTML = `
+      <span class="swatch ${foodSwatchClass(f.name)}"></span>
+      <h4>${f.name}</h4>
+      <span class="meta">${f.category}</span>
+      <p>${f.description}</p>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+/* ---- Nav tab highlighting on scroll ---- */
+function setupScrollSpy() {
+  const sections = [
+    { id: "toys", tabClass: "active-toys" },
+    { id: "enterprises", tabClass: "active-corp" },
+    { id: "foods", tabClass: "active-food" },
+  ];
+  const tabs = document.querySelectorAll(".tab[data-section]");
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const match = sections.find((s) => s.id === entry.target.id);
+          tabs.forEach((t) => t.classList.remove("active-toys", "active-corp", "active-food"));
+          if (match) {
+            const tab = document.querySelector(`.tab[data-section="${match.id}"]`);
+            if (tab) tab.classList.add(match.tabClass);
+          }
+        }
+      });
+    },
+    { rootMargin: "-40% 0px -50% 0px" }
+  );
+
+  sections.forEach((s) => {
+    const el = document.getElementById(s.id);
+    if (el) observer.observe(el);
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  renderToys();
+  renderServices(GIFTING_SERVICES, "gifting-grid", "Gifting");
+  renderServices(EVENT_SERVICES, "events-grid", "Events");
+  renderFoods();
+  setupScrollSpy();
+});
+
+</script>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
